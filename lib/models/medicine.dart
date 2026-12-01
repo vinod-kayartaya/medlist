@@ -9,7 +9,8 @@ enum MedicineType {
   injection('Injection', 'vials', Icons.vaccines_rounded, Color(0xFFBE123C)),
   inhaler('Inhaler', 'units', Icons.air_rounded, Color(0xFF047857)),
   powder('Powder', 'sachets', Icons.grain_rounded, Color(0xFF9333EA)),
-  other('Other', 'units', Icons.medical_services_rounded, Color(0xFF475569));
+  other('Other', 'units', Icons.medical_services_rounded, Color(0xFF475569)),
+  none('None', 'units', Icons.do_not_disturb_on_outlined, Color(0xFF64748B));
 
   const MedicineType(this.label, this.defaultUnit, this.icon, this.color);
 

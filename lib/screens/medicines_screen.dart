@@ -317,16 +317,20 @@ class _MedicineCard extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                         ],
-                        Text(
-                          medicine.lastQuantity != null
-                              ? '${medicine.type.label} • Last: ${medicine.lastQuantity} ${medicine.effectiveUnit}'
-                              : medicine.type.label,
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: color,
+                        if (medicine.type != MedicineType.none ||
+                            medicine.lastQuantity != null)
+                          Text(
+                            medicine.type == MedicineType.none
+                                ? 'Last: ${medicine.lastQuantity} ${medicine.effectiveUnit}'
+                                : (medicine.lastQuantity != null
+                                    ? '${medicine.type.label} • Last: ${medicine.lastQuantity} ${medicine.effectiveUnit}'
+                                    : medicine.type.label),
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: color,
+                            ),
                           ),
-                        ),
                         if (medicine.notes.isNotEmpty) ...[
                           const SizedBox(height: 2),
                           Text(

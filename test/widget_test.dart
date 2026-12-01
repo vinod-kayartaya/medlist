@@ -44,11 +44,21 @@ void main() {
           quantity: '2',
           unit: 'bottles',
         ),
+        CartItem(
+          id: '3',
+          medicineId: 'm3',
+          name: 'Cotton Roll',
+          type: MedicineType.none,
+          quantity: '1',
+          unit: 'units',
+        ),
       ],
       const AppSettings(),
     );
     expect(text, contains('1. Dolo 650 mg (Tablet) - 4 strips'));
     expect(text, contains('2. Benadryl 100 ml (Syrup) - 2 bottles'));
+    expect(text, contains('3. Cotton Roll - 1 units'));
+    expect(text, isNot(contains('(None)')));
   });
 
   testWidgets('Welcome screen opens Medicines and shows Add-to-list on empty search',

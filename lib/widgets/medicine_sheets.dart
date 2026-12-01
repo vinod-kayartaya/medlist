@@ -419,12 +419,13 @@ class _AddToCartSheetState extends State<_AddToCartSheet> {
                               fontWeight: FontWeight.w700,
                             ),
                       ),
-                      Text(
-                        widget.medicine.type.label,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: const Color(0xFF64748B),
-                            ),
-                      ),
+                      if (widget.medicine.type != MedicineType.none)
+                        Text(
+                          widget.medicine.type.label,
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                color: const Color(0xFF64748B),
+                              ),
+                        ),
                     ],
                   ),
                 ),

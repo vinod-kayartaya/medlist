@@ -45,7 +45,7 @@ class CartItem {
 
   String toOrderLine(int index) {
     final dosagePart = dosage.trim().isNotEmpty ? ' ${dosage.trim()}' : '';
-    final typePart = ' (${type.label})';
+    final typePart = type == MedicineType.none ? '' : ' (${type.label})';
     final notePart = note.trim().isNotEmpty ? ' [${note.trim()}]' : '';
     return '$index. $name$dosagePart$typePart - $quantity $unit$notePart';
   }

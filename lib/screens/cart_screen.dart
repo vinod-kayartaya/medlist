@@ -206,7 +206,9 @@ class CartScreen extends StatelessWidget {
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.start,
                                             children: [
-                                              if (item.dosage.isNotEmpty)
+                                              if (item.dosage.isNotEmpty &&
+                                                  item.type !=
+                                                      MedicineType.none)
                                                 Text(
                                                   '${item.dosage} • ${item.type.label}',
                                                   style: const TextStyle(
@@ -215,7 +217,17 @@ class CartScreen extends StatelessWidget {
                                                     fontWeight: FontWeight.w500,
                                                   ),
                                                 )
-                                              else
+                                              else if (item.dosage.isNotEmpty)
+                                                Text(
+                                                  item.dosage,
+                                                  style: const TextStyle(
+                                                    fontSize: 13,
+                                                    color: Color(0xFF475569),
+                                                    fontWeight: FontWeight.w500,
+                                                  ),
+                                                )
+                                              else if (item.type !=
+                                                  MedicineType.none)
                                                 Text(
                                                   item.type.label,
                                                   style: const TextStyle(
