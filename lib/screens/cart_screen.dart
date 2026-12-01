@@ -175,96 +175,117 @@ class CartScreen extends StatelessWidget {
                           padding: const EdgeInsets.only(bottom: 10),
                           child: Card(
                             margin: EdgeInsets.zero,
-                            child: Padding(
-                              padding: const EdgeInsets.all(12),
-                              child: Row(
-                                children: [
-                                  Container(
-                                    width: 40,
-                                    height: 40,
-                                    decoration: BoxDecoration(
-                                      color: item.type.color
-                                          .withValues(alpha: 0.12),
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                    child: Icon(
-                                      item.type.icon,
-                                      color: item.type.color,
-                                      size: 20,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: InkWell(
-                                      onTap: () => _editCartItem(context, item),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            item.dosage.isNotEmpty
-                                                ? '${item.name} (${item.dosage})'
-                                                : item.name,
-                                            style: const TextStyle(
-                                              fontWeight: FontWeight.w700,
-                                              fontSize: 15,
-                                            ),
+                            child: InkWell(
+                              onTap: () => _editCartItem(context, item),
+                              borderRadius: BorderRadius.circular(16),
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.fromLTRB(16, 14, 8, 10),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(right: 8),
+                                      child: SizedBox(
+                                        width: double.infinity,
+                                        child: Text(
+                                          item.name,
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 16,
+                                            color: Color(0xFF0F172A),
                                           ),
-                                          const SizedBox(height: 2),
-                                          Text(
-                                            '${item.type.label} • ${item.quantity} ${item.unit}',
-                                            style: TextStyle(
-                                              color: theme.colorScheme.primary,
-                                              fontWeight: FontWeight.w600,
-                                              fontSize: 13,
-                                            ),
-                                          ),
-                                          if (item.note.isNotEmpty)
-                                            Text(
-                                              item.note,
-                                              style: const TextStyle(
-                                                fontSize: 12,
-                                                color: Color(0xFF64748B),
-                                              ),
-                                            ),
-                                        ],
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                  if (numericQty) ...[
-                                    IconButton(
-                                      onPressed: () => _stepCartItem(item, -1),
-                                      icon: const Icon(
-                                          Icons.remove_circle_outline_rounded),
-                                      visualDensity: VisualDensity.compact,
-                                    ),
-                                    IconButton(
-                                      onPressed: () => _stepCartItem(item, 1),
-                                      icon: const Icon(
-                                          Icons.add_circle_outline_rounded),
-                                      visualDensity: VisualDensity.compact,
+                                    const SizedBox(height: 4),
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              if (item.dosage.isNotEmpty)
+                                                Text(
+                                                  '${item.dosage} • ${item.type.label}',
+                                                  style: const TextStyle(
+                                                    fontSize: 13,
+                                                    color: Color(0xFF475569),
+                                                    fontWeight: FontWeight.w500,
+                                                  ),
+                                                )
+                                              else
+                                                Text(
+                                                  item.type.label,
+                                                  style: const TextStyle(
+                                                    fontSize: 13,
+                                                    color: Color(0xFF475569),
+                                                    fontWeight: FontWeight.w500,
+                                                  ),
+                                                ),
+                                              const SizedBox(height: 2),
+                                              Text(
+                                                '${item.quantity} ${item.unit}',
+                                                style: TextStyle(
+                                                  color:
+                                                      theme.colorScheme.primary,
+                                                  fontWeight: FontWeight.w700,
+                                                  fontSize: 14,
+                                                ),
+                                              ),
+                                              if (item.note.isNotEmpty)
+                                                Text(
+                                                  item.note,
+                                                  style: const TextStyle(
+                                                    fontSize: 12,
+                                                    color: Color(0xFF64748B),
+                                                  ),
+                                                ),
+                                            ],
+                                          ),
+                                        ),
+                                        if (numericQty) ...[
+                                          IconButton(
+                                            onPressed: () =>
+                                                _stepCartItem(item, -1),
+                                            icon: const Icon(Icons
+                                                .remove_circle_outline_rounded),
+                                            visualDensity:
+                                                VisualDensity.compact,
+                                          ),
+                                          IconButton(
+                                            onPressed: () =>
+                                                _stepCartItem(item, 1),
+                                            icon: const Icon(Icons
+                                                .add_circle_outline_rounded),
+                                            visualDensity:
+                                                VisualDensity.compact,
+                                          ),
+                                        ],
+                                        IconButton(
+                                          onPressed: () =>
+                                              _editCartItem(context, item),
+                                          icon: const Icon(Icons.edit_outlined,
+                                              size: 20),
+                                          visualDensity: VisualDensity.compact,
+                                          tooltip: 'Edit item',
+                                        ),
+                                        IconButton(
+                                          onPressed: () => controller
+                                              .removeCartItem(item.id),
+                                          icon: Icon(
+                                            Icons.delete_outline_rounded,
+                                            size: 20,
+                                            color: Colors.red.shade600,
+                                          ),
+                                          visualDensity: VisualDensity.compact,
+                                          tooltip: 'Remove item',
+                                        ),
+                                      ],
                                     ),
                                   ],
-                                  IconButton(
-                                    onPressed: () =>
-                                        _editCartItem(context, item),
-                                    icon: const Icon(Icons.edit_outlined,
-                                        size: 20),
-                                    visualDensity: VisualDensity.compact,
-                                    tooltip: 'Edit item',
-                                  ),
-                                  IconButton(
-                                    onPressed: () =>
-                                        controller.removeCartItem(item.id),
-                                    icon: Icon(
-                                      Icons.delete_outline_rounded,
-                                      size: 20,
-                                      color: Colors.red.shade600,
-                                    ),
-                                    visualDensity: VisualDensity.compact,
-                                    tooltip: 'Remove item',
-                                  ),
-                                ],
+                                ),
                               ),
                             ),
                           ),

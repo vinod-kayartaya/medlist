@@ -164,8 +164,6 @@ class _MedicinesScreenState extends State<MedicinesScreen> {
                         cartSummary: inCart != null
                             ? '${inCart.quantity} ${inCart.unit}'
                             : null,
-                        onToggleFavorite: () =>
-                            widget.controller.toggleFavorite(med.id),
                         onAddToCart: () => showAddToCartSheet(
                           context,
                           widget.controller,
@@ -261,7 +259,6 @@ class _MedicineCard extends StatelessWidget {
   const _MedicineCard({
     required this.medicine,
     required this.cartSummary,
-    required this.onToggleFavorite,
     required this.onAddToCart,
     required this.onEdit,
     required this.onDelete,
@@ -269,7 +266,6 @@ class _MedicineCard extends StatelessWidget {
 
   final Medicine medicine;
   final String? cartSummary;
-  final VoidCallback onToggleFavorite;
   final VoidCallback onAddToCart;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
@@ -284,162 +280,119 @@ class _MedicineCard extends StatelessWidget {
         onTap: onAddToCart,
         borderRadius: BorderRadius.circular(16),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          child: Row(
+          padding: const EdgeInsets.fromLTRB(16, 14, 6, 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(medicine.type.icon, color: color, size: 22),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            medicine.name,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 15.5,
-                              color: Color(0xFF0F172A),
-                            ),
-                          ),
-                        ),
-                        if (medicine.dosage.isNotEmpty) ...[
-                          const SizedBox(width: 6),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 7,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFF1F5F9),
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: Text(
-                              medicine.dosage,
-                              style: const TextStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFF334155),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ],
+              Padding(
+                padding: const EdgeInsets.only(right: 10),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Text(
+                    medicine.name,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 16.5,
+                      color: Color(0xFF0F172A),
                     ),
-                    const SizedBox(height: 4),
-                    Wrap(
-                      spacing: 8,
-                      crossAxisAlignment: WrapCrossAlignment.center,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        if (medicine.dosage.isNotEmpty) ...[
+                          Text(
+                            medicine.dosage,
+                            style: const TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF334155),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                        ],
                         Text(
-                          medicine.type.label,
+                          medicine.lastQuantity != null
+                              ? '${medicine.type.label} • Last: ${medicine.lastQuantity} ${medicine.effectiveUnit}'
+                              : medicine.type.label,
                           style: TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: color,
                           ),
                         ),
-                        if (medicine.lastQuantity != null)
+                        if (medicine.notes.isNotEmpty) ...[
+                          const SizedBox(height: 2),
                           Text(
-                            'Last: ${medicine.lastQuantity} ${medicine.effectiveUnit}',
+                            medicine.notes,
                             style: const TextStyle(
                               fontSize: 12,
                               color: Color(0xFF64748B),
                             ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
+                        ],
                       ],
                     ),
-                    if (medicine.notes.isNotEmpty) ...[
-                      const SizedBox(height: 3),
-                      Text(
-                        medicine.notes,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: Color(0xFF64748B),
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              IconButton(
-                onPressed: onToggleFavorite,
-                icon: Icon(
-                  medicine.isFavorite
-                      ? Icons.star_rounded
-                      : Icons.star_border_rounded,
-                  color: medicine.isFavorite
-                      ? const Color(0xFFF59E0B)
-                      : const Color(0xFF94A3B8),
-                  size: 22,
-                ),
-                visualDensity: VisualDensity.compact,
-                tooltip: 'Favorite',
-              ),
-              PopupMenuButton<String>(
-                icon: const Icon(
-                  Icons.more_vert_rounded,
-                  size: 20,
-                  color: Color(0xFF64748B),
-                ),
-                padding: EdgeInsets.zero,
-                onSelected: (value) {
-                  if (value == 'edit') onEdit();
-                  if (value == 'delete') onDelete();
-                },
-                itemBuilder: (_) => const [
-                  PopupMenuItem(value: 'edit', child: Text('Edit')),
-                  PopupMenuItem(value: 'delete', child: Text('Delete')),
-                ],
-              ),
-              const SizedBox(width: 2),
-              cartSummary != null
-                  ? FilledButton.tonal(
-                      onPressed: onAddToCart,
-                      style: FilledButton.styleFrom(
+                  ),
+                  if (cartSummary != null)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 4),
+                      child: Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 8,
+                          horizontal: 8,
+                          vertical: 4,
                         ),
-                        minimumSize: Size.zero,
-                      ),
-                      child: Text(
-                        cartSummary!,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFCCFBF1),
+                          borderRadius: BorderRadius.circular(8),
                         ),
-                      ),
-                    )
-                  : FilledButton(
-                      onPressed: onAddToCart,
-                      style: FilledButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 8,
-                        ),
-                        minimumSize: Size.zero,
-                      ),
-                      child: const Text(
-                        '+ Add',
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w700,
+                        child: Text(
+                          cartSummary!,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF0F766E),
+                          ),
                         ),
                       ),
                     ),
+                  IconButton(
+                    onPressed: onAddToCart,
+                    icon: const Icon(Icons.add_rounded),
+                    style: IconButton.styleFrom(
+                      backgroundColor: Theme.of(context).colorScheme.primary,
+                      foregroundColor: Colors.white,
+                      minimumSize: const Size(38, 38),
+                      padding: EdgeInsets.zero,
+                    ),
+                    tooltip: 'Add to cart',
+                  ),
+                  PopupMenuButton<String>(
+                    icon: const Icon(
+                      Icons.more_vert_rounded,
+                      size: 22,
+                      color: Color(0xFF475569),
+                    ),
+                    padding: EdgeInsets.zero,
+                    onSelected: (value) {
+                      if (value == 'edit') onEdit();
+                      if (value == 'delete') onDelete();
+                    },
+                    itemBuilder: (_) => const [
+                      PopupMenuItem(value: 'edit', child: Text('Edit')),
+                      PopupMenuItem(value: 'delete', child: Text('Delete')),
+                    ],
+                  ),
+                ],
+              ),
             ],
           ),
         ),
